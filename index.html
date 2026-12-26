@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>JJK: Cursed Clash</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box} :root{--ink:#17171c;--paper:#ede8dc;--red:#f04a3a;--cyan:#71c7ca;--gold:#d7a94f}
+body{margin:0;background:#090a0c;color:#f7f3e8;font-family:Arial,Helvetica,sans-serif;overflow:hidden;height:100dvh}
+#app{height:100dvh;position:relative;overflow:hidden;background:linear-gradient(150deg,#20212a 0%,#101116 58%,#07080a 100%)}
+#app:before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:38px 38px;transform:perspective(600px) rotateX(55deg) scale(1.8);transform-origin:center bottom}
+.screen{position:absolute;inset:0;z-index:2}.hidden{display:none!important}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:16px 4vw;border-bottom:1px solid rgba(255,255,255,.12);background:rgba(9,10,12,.78);backdrop-filter:blur(12px)}
+.logo{font-family:Impact,Arial Black,sans-serif;font-size:28px;letter-spacing:1px}.logo b{color:var(--red)}
+.logo small{display:block;font:700 9px Arial;letter-spacing:5px;color:#aaa;text-align:center;margin-top:-2px}.rank{font:900 11px Arial;letter-spacing:2px;border:1px solid #4b4d54;border-radius:20px;padding:8px 12px;color:#bbb}
+.title{text-align:center;margin:22px 0 14px}.title h1{font:italic 900 44px Impact,Arial Black,sans-serif;margin:0;letter-spacing:2px}.title h1 span{color:var(--red)}.title p{margin:4px;color:#999;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.grid{display:grid;gap:10px;width:min(1120px,92vw);margin:auto}.sorcerers{grid-template-columns:repeat(4,1fr)}.curses{grid-template-columns:repeat(5,1fr);margin-top:12px}
+.card{height:210px;position:relative;border:1px solid rgba(255,255,255,.15);border-radius:4px;overflow:hidden;background:#262731;cursor:pointer;transition:.18s;text-align:left;color:white;padding:0}.card:hover,.card.selected{transform:translateY(-4px);border-color:var(--red);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.card.selected:after{content:"SELECTED";position:absolute;right:-28px;top:16px;background:var(--red);color:white;font-size:8px;font-weight:900;letter-spacing:1px;padding:5px 34px;transform:rotate(45deg)}
+.portrait{position:absolute;inset:0;background:linear-gradient(150deg,var(--p1),var(--p2));overflow:hidden}.portrait:before{content:"";position:absolute;width:94px;height:128px;border-radius:48% 48% 38% 38%;background:var(--skin,#d7bd9f);left:50%;top:42px;transform:translateX(-50%);box-shadow:0 -30px 0 8px var(--hair,#202029)}.portrait:after{content:"";position:absolute;width:160%;height:54%;left:-30%;bottom:-27%;background:var(--coat,#15161c);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);transform:rotate(-3deg)}
+.card:nth-child(even) .portrait:before{transform:translateX(-50%) rotate(3deg)}
+.card-info{position:absolute;z-index:3;left:12px;right:10px;bottom:10px;text-shadow:0 2px 8px #000}.card-info h3{font:italic 900 22px Impact,Arial Black,sans-serif;margin:0;letter-transform:uppercase}.card-info p{font-size:9px;color:#ddd;margin:3px 0 0;letter-spacing:1.5px}
+.section-label{width:min(1120px,92vw);margin:0 auto 8px;display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:3px;font-weight:900;color:#aaa}.section-label:after{content:"";height:1px;background:#41434a;flex:1}.curses .card{height:112px}.curses .portrait:before{width:58px;height:70px;top:16px;background:var(--skin);box-shadow:0 -18px 0 5px var(--hair)}.curses .portrait:after{height:44%;bottom:-20%}.curses .card-info h3{font-size:16px}
+.actionbar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.begin{border:0;background:var(--red);color:white;height:48px;min-width:220px;font:italic 900 17px Impact,Arial Black,sans-serif;letter-spacing:2px;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);cursor:pointer}.begin:disabled{filter:grayscale(1);opacity:.35}
+#battle{background:#17181d}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;z-index:4;left:24px;right:24px;top:16px;display:flex;justify-content:space-between;align-items:flex-start}.fighter-hud{width:min(330px,38vw)}.fighter-name{font:italic 900 18px Impact,Arial Black,sans-serif}.bar{height:10px;margin-top:6px;background:#08090b;border:2px solid #0a0a0c;transform:skewX(-8deg);overflow:hidden}.fill{height:100%;transition:.15s}.hp{background:linear-gradient(90deg,#46a55b,#83d365)}.energy{background:linear-gradient(90deg,#408fc1,#78d9eb);margin-top:3px;height:7px}.enemy-hud{text-align:right}.enemy-hud .bar{margin-left:auto}.enemy-hud .hp{background:linear-gradient(90deg,#a33b31,#f04a3a)}
+.timer{text-align:center;font:900 30px Impact,Arial Black,sans-serif;color:#eee}.timer small{display:block;font:700 8px Arial;letter-spacing:3px;color:#999}
+.controls{position:absolute;z-index:5;left:18px;bottom:18px;display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:4px}.control{border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(8,9,12,.72);color:white;font-size:17px;touch-action:none;user-select:none}.control.up{grid-column:2}.control.left{grid-column:1;grid-row:2}.control.down{grid-column:2;grid-row:3}.control.right{grid-column:3;grid-row:2}
+.moves{position:absolute;z-index:5;right:18px;bottom:20px;display:flex;gap:8px}.move{width:68px;height:68px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(15,16,21,.82);color:white;font:900 10px Arial;touch-action:none}.move b{display:block;font-size:19px}.move.attack{border-color:#e74a3b}.move.skill{border-color:#68b7c5}.move.ult{border-color:#d6b35b}
+#toast{position:absolute;z-index:8;top:110px;left:50%;transform:translate(-50%,-20px);font:italic 900 25px Impact,Arial Black,sans-serif;letter-spacing:2px;text-shadow:0 3px 12px #000;opacity:0;transition:.25s}#toast.show{opacity:1;transform:translate(-50%,0)}
+#overlay{position:absolute;z-index:10;inset:0;background:rgba(8,9,12,.82);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}.#overlay h2{font:italic 900 68px Impact,Arial Black,sans-serif;margin:0}.#overlay p{color:#bbb}.back{margin-top:12px;border:1px solid #777;background:transparent;color:white;padding:12px 24px;cursor:pointer}
+@media(max-width:700px){header{height:58px;padding:8px 12px}.logo{font-size:20px}.rank{display:none}.title{margin:10px 0 6px}.title h1{font-size:30px}.title p{font-size:9px}.grid{width:96vw}.sorcerers{grid-template-columns:repeat(4,1fr);gap:5px}.card{height:125px}.card-info{left:6px}.card-info h3{font-size:13px}.card-info p{display:none}.curses{grid-template-columns:repeat(5,1fr);gap:5px}.curses .card{height:82px}.curses .card-info h3{font-size:10px}.curses .portrait:before{top:8px}.section-label{width:96vw;font-size:8px}.actionbar{bottom:8px}.begin{height:40px;min-width:180px}.hud{left:8px;right:8px}.fighter-hud{width:38vw}.fighter-name{font-size:12px}.timer{font-size:20px}.controls{transform:scale(.78);transform-origin:left bottom}.moves{transform:scale(.78);transform-origin:right bottom}.move{width:64px;height:64px}}
+</style>
+</head>
+<body><div id="app">
+<section id="select" class="screen">
+<header><div class="logo">CURSED <b>CLASH</b><small>JUJUTSU EXCHANGE</small></div><div class="rank">GRADE: SPECIAL TRAINING</div></header>
+<div class="title"><h1>CHOOSE <span>YOUR SORCERER</span></h1><p>Pick a vessel — then hunt the cursed</p></div>
+<div class="section-label">SORCERERS</div><div id="sorcerers" class="grid sorcerers"></div>
+<div class="section-label">CURSE TARGET</div><div id="curses" class="grid curses"></div>
+<div class="actionbar"><button id="begin" class="begin">ENTER DOMAIN</button></div>
+</section>
+<section id="battle" class="screen hidden"><canvas id="canvas"></canvas>
+<div class="hud"><div class="fighter-hud"><div id="playerName" class="fighter-name">GOJO</div><div class="bar"><div id="php" class="fill hp"></div></div><div class="bar"><div id="penergy" class="fill energy"></div></div></div><div class="timer"><div id="time">60</div><small>SECONDS</small></div><div class="fighter-hud enemy-hud"><div id="enemyName" class="fighter-name">MAHITO</div><div class="bar"><div id="ehp" class="fill hp"></div></div></div></div>
+<div id="toast">DOMAIN EXPANSION</div><div class="controls"><button class="control up" data-key="ArrowUp">▲</button><button class="control left" data-key="ArrowLeft">◀</button><button class="control down" data-key="ArrowDown">▼</button><button class="control right" data-key="ArrowRight">▶</button></div>
+<div class="moves"><button class="move attack" id="attack"><b>●</b>STRIKE</button><button class="move skill" id="skill"><b>◆</b>TECHNIQUE</button><button class="move ult" id="ult"><b>✦</b>DOMAIN</button></div>
+<div id="overlay" class="hidden"><h2 id="result">VICTORY</h2><p id="resultText">Special grade curse exorcised</p><button id="again" class="back">CHOOSE AGAIN</button></div>
+</section>
+</div>
+<script>
+const sorcerers=[
+{name:'Yuji Itadori',short:'YUJI',color:['#c46a58','#3c1d24'],skin:'#d4aa82',hair:'#f05a4f',coat:'#17151d',tech:'DIVERGENT FIST',ult:'BLACK FLASH'},
+{name:'Nanami',short:'NANAMI',color:['#b0a78d','#2e3031'],skin:'#d5b28a',hair:'#b99d71',coat:'#d3c69e',tech:'RATIO 7:3',ult:'OVERTIME'},
+{name:'Gojo',short:'GOJO',color:['#83bcd0','#202d52'],skin:'#dfbea0',hair:'#e9f0f1',coat:'#17254a',tech:'BLUE / RED',ult:'INFINITE VOID'},
+{name:'Megumi',short:'MEGUMI',color:['#607288','#171922'],skin:'#c69d7d',hair:'#202333',coat:'#111219',tech:'SHADOWS',ult:'CHIMERA SHADOW'},
+{name:'Nobara',short:'NOBARA',color:['#c27565','#41222a'],skin:'#ddb48c',hair:'#9c513d',coat:'#1c1b22',tech:'NAIL & HAMMER',ult:'HAIRPIN'}
+];
+const curses=[
+{name:'Mahito',short:'MAHITO',color:['#7ca7a0','#283d3b'],skin:'#a6aaa1',hair:'#98c2b9',hp:120,speed:1.8},
+{name:'Jogo',short:'JOGO',color:['#a85c45','#35221f'],skin:'#a24732',hair:'#241311',hp:140,speed:1.5},
+{name:'Hanami',short:'HANAMI',color:['#8aa36c','#253225'],skin:'#6f8964',hair:'#29331f',hp:150,speed:1.35},
+{name:'Geto',short:'GETO',color:['#5b526f','#201d2b'],skin:'#c3a184',hair:'#17151b',hp:160,speed:1.25},
+{name:'Choso',short:'CHOSO',color:['#6f7e9c','#1d2433'],skin:'#c7a18a',hair:'#171b27',hp:130,speed:1.7}
+];
+let player=null,enemy=null,selectedS=2,selectedC=0;
+function card(c,i,type){let d=document.createElement('button');d.className='card'+(type==='s'&&i===selectedS?' selected':'')+(type==='c'&&i===selectedC?' selected':'');d.innerHTML=`<div class="portrait" style="--p1:${c.color[0]};--p2:${c.color[1]};--skin:${c.skin};--hair:${c.hair};--coat:${c.coat||'#17151d'}"></div><div class="card-info"><h3>${c.short}</h3><p>${type==='s'?c.tech:c.name.toUpperCase()}</p></div>`;d.onclick=()=>{if(type==='s'){selectedS=i;document.querySelectorAll('#sorcerers .card').forEach((x,j)=>x.classList.toggle('selected',j===i))}else{selectedC=i;document.querySelectorAll('#curses .card').forEach((x,j)=>x.classList.toggle('selected',j===i))}};return d}
+const ss=document.querySelector('#sorcerers'),cs=document.querySelector('#curses');sorcerers.forEach((c,i)=>ss.appendChild(card(c,i,'s')));curses.forEach((c,i)=>cs.appendChild(card(c,i,'c')));
+const canvas=document.querySelector('#canvas'),ctx=canvas.getContext('2d');let W,H,keys={},running=false,last=0,time=60,gameTimer,particles=[],projectiles=[];
+let px,py,ex,ey,php,ehp,penergy,inv,hitFlash=0,shake=0;
+function resize(){const r=canvas.getBoundingClientRect();canvas.width=r.width*devicePixelRatio;canvas.height=r.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=r.width;H=r.height}addEventListener('resize',resize);
+document.querySelectorAll('.control').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();keys[b.dataset.key]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[b.dataset.key]=false))});
+for(let k of ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])addEventListener('keydown',e=>{if(k===e.key)keys[k]=true});addEventListener('keyup',e=>keys[e.key]=false);
+function start(){document.querySelector('#battle').classList.remove('hidden');resize();player=sorcerers[selectedS];enemy=curses[selectedC];px=W*.28;py=H*.58;ex=W*.72;ey=H*.58;php=100;ehp=enemy.hp;penergy=100;time=60;inv=0;particles=[];projectiles=[];running=true;document.querySelector('#battle').classList.remove('hidden');document.querySelector('#select').classList.add('hidden');document.querySelector('#overlay').classList.add('hidden');document.querySelector('#playerName').textContent=player.short;document.querySelector('#enemyName').textContent=enemy.short;gameTimer=setInterval(()=>{if(running){time--;if(time<=0)end(php>=ehp)}},1000);last=performance.now();requestAnimationFrame(loop)}
+document.querySelector('#begin').onclick=start;document.querySelector('#again').onclick=()=>{clearInterval(gameTimer);document.querySelector('#overlay').classList.add('hidden');document.querySelector('#battle').classList.add('hidden');document.querySelector('#select').classList.remove('hidden')};
+function dist(a,b,c,d){return Math.hypot(a-c,b-d)}
+function burst(x,y,c,n=12){for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*5;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:25+Math.random()*20,c,size:2+Math.random()*5})}}
+function attack(){if(!running)return;let d=dist(px,py,ex,ey);if(d<145){ehp-=11+Math.floor(Math.random()*7);burst(ex,ey,'#f1d2a4',10);shake=8;hitFlash=8;penergy=Math.min(100,penergy+12);toast('CURSED STRIKE')}else toast('MISS')}
+function skill(){if(!running||penergy<25)return;penergy-=25;let d=dist(px,py,ex,ey);ehp-=22+Math.floor(Math.random()*8);burst(ex,ey,player.color[0],22);shake=12;hitFlash=12;toast(player.tech)}
+function ult(){if(!running||penergy<100)return;penergy=0;ehp-=42+Math.floor(Math.random()*15);burst(W/2,H/2,'#d9c56a',50);burst(ex,ey,'#f3e9c4',35);shake=18;hitFlash=18;toast(player.ult)}
+document.querySelector('#attack').onclick=attack;document.querySelector('#skill').onclick=skill;document.querySelector('#ult').onclick=ult;addEventListener('keydown',e=>{if(e.key===' '||e.key==='x'||e.key==='X')attack();if(e.key==='z'||e.key==='Z')skill();if(e.key==='c'||e.key==='C')ult()});
+function toast(t){let el=document.querySelector('#toast');el.textContent=t;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),750)}
+function end(win){running=false;clearInterval(gameTimer);document.querySelector('#overlay').classList.remove('hidden');document.querySelector('#result').textContent=win?'VICTORY':'DEFEAT';document.querySelector('#resultText').textContent=win?enemy.short+' curse exorcised':'The curse overwhelmed you'}
+function loop(now){if(!running)return;let dt=Math.min(2,(now-last)/16.67);last=now;update(dt);draw();if(running)requestAnimationFrame(loop)}
+function update(dt){let sp=4*dt;if(keys.ArrowLeft)px-=sp;if(keys.ArrowRight)px+=sp;if(keys.ArrowUp)py-=sp;if(keys.ArrowDown)py+=sp;px=Math.max(35,Math.min(W-35,px));py=Math.max(H*.28,Math.min(H*.82,py));
+let dx=px-ex,dy=py-ey,d=Math.hypot(dx,dy);if(d>95){ex+=dx/d*enemy.speed*dt;ey+=dy/d*enemy.speed*dt}else if(inv<=0){php-=4+Math.floor(Math.random()*4);inv=70;shake=5;burst(px,py,'#8ec9ce',7)}inv-=dt;penergy=Math.min(100,penergy+.025*dt);hitFlash=Math.max(0,hitFlash-dt);shake*=.85;
+particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.12*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);document.querySelector('#php').style.width=php+'%';document.querySelector('#penergy').style.width=penergy+'%';document.querySelector('#ehp').style.width=Math.max(0,ehp/enemy.hp*100)+'%';document.querySelector('#time').textContent=time;if(php<=0)end(false);if(ehp<=0)end(true)}
+function fighter(x,y,s,enemySide=false){ctx.save();ctx.translate(x,y);let bob=Math.sin(performance.now()/180)*3;ctx.translate(0,bob);ctx.scale(enemySide?-1:1,1);ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,44,38,11,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=s.coat||'#17151d';ctx.beginPath();ctx.moveTo(-28,35);ctx.lineTo(-20,-18);ctx.lineTo(20,-18);ctx.lineTo(30,35);ctx.closePath();ctx.fill();ctx.fillStyle=s.skin;ctx.beginPath();ctx.arc(0,-34,22,0,Math.PI*2);ctx.fill();ctx.fillStyle=s.hair;ctx.beginPath();ctx.arc(0,-39,23,Math.PI,Math.PI*2);ctx.lineTo(20,-29);ctx.lineTo(12,-45);ctx.lineTo(-18,-43);ctx.closePath();ctx.fill();ctx.fillStyle='#f1eee5';ctx.fillRect(-10,-33,5,3);ctx.fillRect(7,-33,5,3);ctx.fillStyle='#111';ctx.fillRect(-8,-32,2,2);ctx.fillRect(9,-32,2,2);ctx.restore()}
+function draw(){ctx.clearRect(0,0,W,H);ctx.save();if(shake>1)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);let grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#343640');grad.addColorStop(.55,'#202229');grad.addColorStop(1,'#15171c');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);ctx.fillStyle='#292b32';ctx.beginPath();ctx.moveTo(0,H*.5);ctx.lineTo(W,H*.42);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.035)';ctx.lineWidth=1;for(let y=H*.48;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}for(let x=0;x<W;x+=70){ctx.beginPath();ctx.moveTo(W/2,H*.48);ctx.lineTo(x,H);ctx.stroke()}fighter(px,py,player,false);fighter(ex,ey,enemy,true);particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/45);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;if(hitFlash>0){ctx.fillStyle=`rgba(255,255,255,${hitFlash/100})`;ctx.fillRect(0,0,W,H)}ctx.restore()}
+resize();
+</script>
+</body>
+</html>
