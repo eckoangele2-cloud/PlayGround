@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23d5ff68'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-size='29' fill='%23101014'%3E✳%3C/text%3E%3C/svg%3E">
+  <title>GOOD TIMING — Timing practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Good Timing home"><span class="brand-mark">✳</span><span>GOOD<span class="brand-light">TIMING</span></span></a>
+      <div class="top-note"><span class="live-dot"></span> YOUR DAILY REFLEX PRACTICE</div>
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound" title="Toggle sound"><span class="sound-icon">♪</span><span class="sound-label">SOUND OFF</span></button>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">THE LITTLE THINGS ARE EVERYTHING</div>
+        <h1>Get in the <span>pocket.</span></h1>
+        <p>Four tiny tests. One very satisfying click.<br class="mobile-break"> How sharp are you feeling?</p>
+      </section>
+
+      <section class="game-layout" aria-label="Timing practice games">
+        <aside class="mode-panel">
+          <div class="panel-label"><span>CHOOSE YOUR DRILL</span><span class="mono">01 — 04</span></div>
+          <div class="mode-list" role="tablist" aria-label="Game modes">
+            <button class="mode-card selected" data-mode="bounce" role="tab" aria-selected="true">
+              <span class="mode-icon bounce-icon"><span></span></span><span class="mode-copy"><strong>Bounce</strong><small>Catch the bottom</small></span><span class="mode-num">01</span>
+            </button>
+            <button class="mode-card" data-mode="spam" role="tab" aria-selected="false">
+              <span class="mode-icon spam-icon">✳</span><span class="mode-copy"><strong>Spam</strong><small>Go absolutely wild</small></span><span class="mode-num">02</span>
+            </button>
+            <button class="mode-card" data-mode="bar" role="tab" aria-selected="false">
+              <span class="mode-icon bar-icon"><i></i></span><span class="mode-copy"><strong>Sweet spot</strong><small>Stop it in the zone</small></span><span class="mode-num">03</span>
+            </button>
+            <button class="mode-card" data-mode="bubbles" role="tab" aria-selected="false">
+              <span class="mode-icon bubble-icon"><i></i><i></i></span><span class="mode-copy"><strong>Bubbles</strong><small>Meet the edge</small></span><span class="mode-num">04</span>
+            </button>
+          </div>
+          <div class="best-card"><span class="best-icon">↗</span><div><small>PERSONAL BEST</small><strong><span id="bestScore">0</span><em> pts</em></strong></div><span class="best-mode" id="bestMode">BOUNCE</span></div>
+          <div class="tip"><span>✦</span><p id="tipText">Wait for the dot to kiss the bottom. Trust your eyes.</p></div>
+        </aside>
+
+        <section class="play-panel">
+          <div class="play-head"><div><div class="game-kicker" id="gameKicker">DRILL 01 <span>/</span> PRECISION</div><h2 id="gameTitle">Bounce</h2></div><div class="round-pill"><span class="round-dot"></span><span id="roundStatus">READY WHEN YOU ARE</span></div></div>
+          <div class="stage-wrap" id="stageWrap">
+            <canvas id="gameCanvas" aria-label="Game area"></canvas>
+            <div class="stage-hint" id="stageHint"><span class="hint-key">CLICK</span> or tap to begin</div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="stage-overlay" id="stageOverlay">
+              <div class="overlay-orbit"><span>✳</span></div>
+              <div class="overlay-kicker">READY, PLAYER ONE?</div>
+              <h3 id="overlayTitle">Find your rhythm.</h3>
+              <p id="overlayText">Tap the moment the dot hits the bottom.<br>Build your streak. Keep your cool.</p>
+              <button class="start-button" id="startButton">Start the drill <span>↗</span></button>
+            </div>
+          </div>
+          <div class="stats-row">
+            <div class="stat"><span>SCORE</span><strong id="scoreValue">0000</strong></div><div class="stat"><span>STREAK</span><strong id="streakValue">× 0</strong></div><div class="stat"><span>TIME</span><strong id="timeValue">20<span class="stat-unit">s</span></strong></div>
+            <div class="progress-wrap"><div class="progress-meta"><span>ROUND PROGRESS</span><span id="progressText">0 / 20</span></div><div class="progress-track"><i id="progressBar"></i></div></div>
+          </div>
+          <div class="play-foot"><span><kbd>SPACE</kbd> / <kbd>CLICK</kbd> TO PLAY</span><span>20 SECOND ROUND <i>•</i> NO PRESSURE</span></div>
+        </section>
+      </section>
+      <footer class="page-footer"><span>MADE FOR THE MOMENT <b>✳</b></span><span>FOCUS IN. TUNE OUT.</span></footer>
+    </main>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
