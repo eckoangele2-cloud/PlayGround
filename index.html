@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111512" />
+  <title>Deep Vein — Idle Mine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Deep Vein home"><span class="brand-mark"><i></i><i></i><i></i></span><span>DEEP<span class="brand-muted">VEIN</span></span></a>
+      <div class="location"><span class="live-dot"></span><span>THE OLD QUARRY</span><span class="location-divider">/</span><span id="depth-label">DEPTH 01</span></div>
+      <div class="top-actions"><span class="save-state"><span class="save-icon">◈</span> <span id="save-label">SAVED</span></span><button class="icon-button" id="sound-toggle" title="Toggle sound" aria-label="Toggle sound">♫</button><button class="icon-button help-button" id="help-button" title="How to play">?</button></div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="side-panel left-panel">
+        <div class="panel-heading"><div><span class="eyebrow">YOUR EXPEDITION</span><h2>Miner's log</h2></div><span class="level-badge" id="level-badge">LV 01</span></div>
+        <div class="player-card"><div class="avatar"><span class="avatar-head"></span><span class="avatar-body"></span><span class="avatar-lamp"></span></div><div><strong>Prospector</strong><span id="rank-label">Greenhorn</span></div><span class="online-mark"></span></div>
+        <div class="stat-row"><span>Experience</span><span class="stat-value"><span id="xp-count">0</span> <small>XP</small></span></div><div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+        <div class="section-label"><span>FIELD NOTES</span><span class="tiny-counter" id="discovery-count">0 / 50</span></div>
+        <div class="discovery-card" id="discovery-card"><div class="ore-icon unknown-icon">?</div><div class="discovery-copy"><strong id="discovery-title">Uncharted geology</strong><span id="discovery-subtitle">Break blocks to make discoveries</span></div><span class="chevron">↗</span></div>
+        <div class="recent-heading"><span>RECENT FINDS</span><span class="history-mark">↳</span></div>
+        <div class="find-list" id="find-list"><div class="empty-finds">Your first find is waiting below.</div></div>
+        <div class="left-footer"><span class="depth-icon">⌁</span><span>The deeper you go, the rarer it gets.</span></div>
+      </aside>
+
+      <section class="mine-column">
+        <div class="scene-head"><div><span class="eyebrow">ACTIVE CLAIM <span class="claim-dot"></span></span><h1>Stonebreak <span>Mine</span></h1></div><div class="mine-stats"><div><span>BLOCKS MINED</span><strong id="blocks-mined">0</strong></div><div class="mine-stats-divider"></div><div><span>ORE FOUND</span><strong id="ore-found">0</strong></div></div></div>
+        <div class="scene-frame"><canvas id="mine-canvas" aria-label="3D mine. Click a block to mine it."></canvas>
+          <div class="scene-top-overlay"><span class="zone-chip"><span class="zone-symbol">⌂</span> <span id="zone-label">SURFACE VEIN</span></span><span class="scene-coords" id="coord-label">X 024 &nbsp; Y 001</span></div>
+          <div class="scene-depth"><span class="depth-line"></span><span id="depth-meter">01</span><span class="depth-line"></span><span class="depth-caption">LAYERS DOWN</span></div>
+          <div class="crosshair" id="crosshair"><span></span><span></span></div>
+          <div class="target-card" id="target-card"><span class="target-eyebrow">TARGETED BLOCK</span><strong id="target-name">Stone</strong><div class="target-health"><span id="target-health-fill"></span></div><small id="target-status">CLICK TO MINE</small></div>
+          <div class="mine-toast" id="mine-toast"></div><button class="depth-button" id="go-deeper" title="Descend to a deeper layer">↓ <span>GO DEEPER</span></button>
+          <div class="scene-hint" id="scene-hint"><span class="mouse-icon">⌖</span> CLICK A BLOCK TO MINE</div>
+        </div>
+        <div class="tool-row"><div class="equipped-tool"><div class="tool-icon" id="equipped-icon"><span class="pickaxe-glyph">⚒</span></div><div class="tool-details"><span class="eyebrow">EQUIPPED PICKAXE</span><strong id="tool-name">Wooden Pickaxe</strong></div></div><div class="tool-bar"><div class="tool-bar-label"><span>TOOL CONDITION</span><span id="tool-condition">100 / 100</span></div><div class="condition-track"><div class="condition-fill" id="condition-fill"></div></div></div><div class="power-stat"><span>POWER</span><strong id="tool-power">3.0 <small>DPS</small></strong></div></div>
+        <div class="hotbar-wrap"><div class="hotbar-label"><span>QUICK INVENTORY</span><span><kbd>1</kbd>—<kbd>0</kbd> <kbd>-</kbd> <kbd>=</kbd> &nbsp; TO EQUIP</span></div><div class="hotbar" id="hotbar"></div></div>
+        <div class="mobile-actions"><button id="mobile-mine">⛏ &nbsp; MINE BLOCK</button><button id="mobile-craft">✦ &nbsp; CRAFT</button></div>
+      </section>
+
+      <aside class="side-panel right-panel">
+        <div class="panel-heading"><div><span class="eyebrow">YOUR WORKSHOP</span><h2>Tool bench</h2></div><span class="bench-mark">✳</span></div>
+        <div class="craft-hero"><div class="craft-art"><span class="craft-pickaxe">⚒</span><span class="art-spark spark-a">✦</span><span class="art-spark spark-b">·</span></div><div><span class="craft-tier" id="craft-tier">NEXT UP · TIER 01</span><strong id="next-tool-name">Coal Pickaxe</strong><span class="craft-dps" id="next-tool-dps">4.5 DPS</span></div></div>
+        <div class="recipe-heading"><span>RECIPE</span><span class="recipe-rule"></span><span>NO GRID NEEDED</span></div>
+        <div class="recipe-card"><div class="recipe-ore"><span id="recipe-swatch" class="recipe-swatch"></span><span id="recipe-ore-name">Coal</span></div><div class="recipe-progress"><div class="recipe-progress-fill" id="recipe-fill"></div></div><div class="recipe-count"><strong id="recipe-owned">0</strong><span> / 10</span></div></div>
+        <button class="craft-button" id="craft-button" disabled><span>✦</span> <span id="craft-button-text">NEED 10 COAL</span><span class="button-arrow">↗</span></button>
+        <p class="craft-note" id="craft-note">Mine 10 coal to craft your next pickaxe.</p>
+        <div class="bench-divider"></div>
+        <div class="inventory-heading"><span>BACKPACK</span><span class="inventory-capacity" id="inventory-capacity">0 / 1,200</span></div>
+        <div class="ore-inventory" id="ore-inventory"></div>
+        <div class="inventory-empty" id="inventory-empty"><span>◇</span><strong>A little room to grow.</strong><small>Every ore you mine lands here.</small></div>
+        <button class="catalog-button" id="catalog-button"><span>✧</span> ORE FIELD GUIDE <span class="guide-count" id="guide-count">50 TYPES</span><span class="button-arrow">↗</span></button>
+      </aside>
+    </section>
+    <footer class="bottom-bar"><span><span class="footer-diamond">◆</span> EVERY GREAT FIND STARTS WITH ONE SWING.</span><span><span class="autosave-dot"></span> PROGRESS SAVES AUTOMATICALLY</span><span class="version-tag">DEEP VEIN <b>0.9.4</b></span></footer>
+  </main>
+  <div class="modal-backdrop" id="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Close">×</button><span class="eyebrow" id="modal-eyebrow">FIELD GUIDE</span><h2 id="modal-title">A miner's handbook</h2><div id="modal-content"></div></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
